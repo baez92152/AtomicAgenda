@@ -13,13 +13,13 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background-color: var(--primary-color);
-            background-image: linear-gradient(135deg, var(--primary-color) 0%, #0077c2 100%);
+            background-color: #1a5fb4; /* Color primario de respaldo */
+            background-image: linear-gradient(135deg, #1a5fb4 0%, #0077c2 100%);
         }
         .auth-card {
-            background-color: var(--card-background);
+            background-color: white; /* Fondo de tarjeta de respaldo */
             padding: 40px;
-            border-radius: var(--border-radius-lg);
+            border-radius: 12px; /* Border radius de respaldo */
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
             width: 90%;
             max-width: 400px;
@@ -27,13 +27,13 @@
         }
         .auth-logo {
             font-size: 3rem;
-            color: var(--secondary-color);
+            color: #ff9500; /* Color secundario de respaldo */
             margin-bottom: 10px;
         }
         .auth-card h2 {
             margin-bottom: 30px;
             font-size: 1.8rem;
-            color: var(--text-color);
+            color: #333; /* Color de texto de respaldo */
             font-weight: 700;
         }
         .input-group {
@@ -44,26 +44,74 @@
             display: block;
             margin-bottom: 8px;
             font-weight: 600;
+            color: #555;
         }
         .input-group input {
             width: 100%;
             padding: 12px;
             border: 1px solid #ddd;
-            border-radius: var(--border-radius-sm);
+            border-radius: 6px; /* Border radius pequeño de respaldo */
             font-size: 1rem;
             transition: border-color 0.2s;
+            box-sizing: border-box; /* Importante para que el padding no afecte el ancho */
         }
         .input-group input:focus {
-            border-color: var(--primary-color);
+            border-color: #1a5fb4; /* Color primario de respaldo */
             outline: none;
+        }
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-primary {
+            background-color: #1a5fb4;
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #0d4a9c;
+        }
+        .btn-secondary {
+            background-color: #ff9500;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background-color: #e68500;
         }
         .switch-link {
             display: block;
             margin-top: 20px;
             font-size: 0.9rem;
-            color: var(--primary-color);
+            color: #1a5fb4;
             cursor: pointer;
             text-decoration: none;
+        }
+        .switch-link:hover {
+            text-decoration: underline;
+        }
+        #authMessageContainer {
+            margin-bottom: 15px;
+            min-height: 20px;
+        }
+        .message {
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        .message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
         }
     </style>
 </head>
@@ -72,7 +120,7 @@
     <div class="auth-container">
         <div class="auth-card">
             <div class="auth-logo"><i class="fas fa-atom"></i></div>
-            <h2 id="auth-title">Inicio de Sesión</h2>
+            <h2 id="auth-title">Iniciar Sesión</h2>
 
             <div id="authMessageContainer"></div>
 
@@ -85,13 +133,15 @@
                     <label for="login-password"><i class="fas fa-lock"></i> Contraseña</label>
                     <input type="password" id="login-password" required placeholder="••••••••">
                 </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%;"><i class="fas fa-sign-in-alt"></i> Entrar a la Agenda</button>
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">
+                    <i class="fas fa-sign-in-alt"></i> Acceder a la Agenda
+                </button>
             </form>
 
             <form id="register-form" style="display: none;">
                 <div class="input-group">
                     <label for="register-name"><i class="fas fa-user"></i> Nombre Completo</label>
-                    <input type="text" id="register-name" required placeholder="Tu Nombre">
+                    <input type="text" id="register-name" required placeholder="Tu nombre completo">
                 </div>
                 <div class="input-group">
                     <label for="register-email"><i class="fas fa-envelope"></i> Correo Institucional</label>
@@ -99,15 +149,100 @@
                 </div>
                 <div class="input-group">
                     <label for="register-password"><i class="fas fa-lock"></i> Contraseña</label>
-                    <input type="password" id="register-password" required placeholder="Mínimo 8 caracteres">
+                    <input type="password" id="register-password" required placeholder="Mínimo 8 caracteres" minlength="8">
                 </div>
-                <button type="submit" class="btn btn-secondary" style="width: 100%;"><i class="fas fa-user-plus"></i> Registrarme</button>
+                <button type="submit" class="btn btn-secondary" style="width: 100%; padding: 12px;">
+                    <i class="fas fa-user-plus"></i> Crear Cuenta
+                </button>
             </form>
             
             <a href="#" class="switch-link" id="switch-auth-mode">¿No tienes cuenta? Regístrate aquí.</a>
         </div>
     </div>
 
-    <script src="js/main.js"></script>
+    <script>
+        // Script básico para alternar entre login y registro
+        document.addEventListener('DOMContentLoaded', function() {
+            const switchLink = document.getElementById('switch-auth-mode');
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+            const authTitle = document.getElementById('auth-title');
+            const authMessageContainer = document.getElementById('authMessageContainer');
+            
+            let isLoginMode = true;
+            
+            // Función para mostrar mensajes
+            function showMessage(text, type) {
+                authMessageContainer.innerHTML = `<div class="message ${type}">${text}</div>`;
+            }
+            
+            // Alternar entre login y registro
+            switchLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                isLoginMode = !isLoginMode;
+                
+                if (isLoginMode) {
+                    loginForm.style.display = 'block';
+                    registerForm.style.display = 'none';
+                    authTitle.textContent = 'Iniciar Sesión';
+                    switchLink.textContent = '¿No tienes cuenta? Regístrate aquí.';
+                } else {
+                    loginForm.style.display = 'none';
+                    registerForm.style.display = 'block';
+                    authTitle.textContent = 'Crear Cuenta';
+                    switchLink.textContent = '¿Ya tienes cuenta? Inicia sesión aquí.';
+                }
+                
+                // Limpiar mensajes al cambiar de formulario
+                authMessageContainer.innerHTML = '';
+            });
+            
+            // Manejar envío del formulario de login
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('login-email').value;
+                const password = document.getElementById('login-password').value;
+                
+                if (!email || !password) {
+                    showMessage('Por favor completa todos los campos', 'error');
+                    return;
+                }
+                
+                // Simulación de login exitoso
+                showMessage('¡Inicio de sesión exitoso! Redirigiendo...', 'success');
+                console.log('Login con:', { email, password });
+                
+                // Aquí iría la conexión real con tu API (api.set)
+                // Ejemplo: fetch('https://tu-api.com/login', { method: 'POST', body: JSON.stringify({email, password}) })
+            });
+            
+            // Manejar envío del formulario de registro
+            registerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('register-name').value;
+                const email = document.getElementById('register-email').value;
+                const password = document.getElementById('register-password').value;
+                
+                if (!name || !email || !password) {
+                    showMessage('Por favor completa todos los campos', 'error');
+                    return;
+                }
+                
+                if (password.length < 8) {
+                    showMessage('La contraseña debe tener al menos 8 caracteres', 'error');
+                    return;
+                }
+                
+                // Simulación de registro exitoso
+                showMessage('¡Cuenta creada exitosamente! Ahora puedes iniciar sesión.', 'success');
+                console.log('Registro con:', { name, email, password });
+                
+                // Aquí iría la conexión real con tu API (api.set)
+                // Ejemplo: fetch('https://tu-api.com/register', { method: 'POST', body: JSON.stringify({name, email, password}) })
+            });
+        });
+    </script>
 </body>
 </html>
