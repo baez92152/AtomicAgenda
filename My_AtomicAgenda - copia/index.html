@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso - My Atomic Agenda ITSX</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Estilos específicos para la vista de Autenticación */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--primary-color);
+            background-image: linear-gradient(135deg, var(--primary-color) 0%, #0077c2 100%);
+        }
+        .auth-card {
+            background-color: var(--card-background);
+            padding: 40px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+        .auth-logo {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+        .auth-card h2 {
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+            color: var(--text-color);
+            font-weight: 700;
+        }
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius-sm);
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+        .input-group input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+        .switch-link {
+            display: block;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            cursor: pointer;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-logo"><i class="fas fa-atom"></i></div>
+            <h2 id="auth-title">Inicio de Sesión</h2>
+
+            <div id="authMessageContainer"></div>
+
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="login-email"><i class="fas fa-envelope"></i> Correo Institucional</label>
+                    <input type="email" id="login-email" required placeholder="matricula@itsx.edu.mx">
+                </div>
+                <div class="input-group">
+                    <label for="login-password"><i class="fas fa-lock"></i> Contraseña</label>
+                    <input type="password" id="login-password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;"><i class="fas fa-sign-in-alt"></i> Entrar a la Agenda</button>
+            </form>
+
+            <form id="register-form" style="display: none;">
+                <div class="input-group">
+                    <label for="register-name"><i class="fas fa-user"></i> Nombre Completo</label>
+                    <input type="text" id="register-name" required placeholder="Tu Nombre">
+                </div>
+                <div class="input-group">
+                    <label for="register-email"><i class="fas fa-envelope"></i> Correo Institucional</label>
+                    <input type="email" id="register-email" required placeholder="matricula@itsx.edu.mx">
+                </div>
+                <div class="input-group">
+                    <label for="register-password"><i class="fas fa-lock"></i> Contraseña</label>
+                    <input type="password" id="register-password" required placeholder="Mínimo 8 caracteres">
+                </div>
+                <button type="submit" class="btn btn-secondary" style="width: 100%;"><i class="fas fa-user-plus"></i> Registrarme</button>
+            </form>
+            
+            <a href="#" class="switch-link" id="switch-auth-mode">¿No tienes cuenta? Regístrate aquí.</a>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

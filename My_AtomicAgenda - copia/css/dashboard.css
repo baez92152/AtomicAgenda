@@ -1,0 +1,519 @@
+/* =============================================
+   DASHBOARD - MY ATOMIC AGENDA
+   Diseño moderno tipo aplicación de escritorio/web
+   ============================================ */
+
+/* 1. LAYOUT PRINCIPAL */
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--bg-secondary);
+}
+
+/* 2. SIDEBAR (Barra Lateral) */
+.sidebar {
+    width: 260px;
+    min-width: 260px;
+    background-color: var(--bg-card);
+    box-shadow: var(--shadow-sm);
+    padding: var(--space-lg) var(--space-md);
+    display: flex;
+    flex-direction: column;
+    transition: width 0.3s ease, min-width 0.3s ease, transform 0.3s ease;
+    position: sticky;
+    top: 0;
+    height: 100vh; /* Asegura que ocupe todo el alto */
+    z-index: 200; /* Alto para que quede sobre el contenido principal */
+}
+
+/* Colapso de Sidebar */
+.sidebar.collapsed {
+    width: 70px;
+    min-width: 70px;
+}
+
+.sidebar.collapsed .logo-mini span,
+.sidebar.collapsed .sidebar-user-info,
+.sidebar.collapsed .sidebar-nav .nav-item span {
+    display: none;
+}
+
+.sidebar.collapsed .sidebar-nav .nav-item {
+    justify-content: center;
+}
+
+/* Logo en Sidebar */
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-sm) var(--space-xs);
+    margin-bottom: var(--space-xl);
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.sidebar-logo .fas {
+    color: var(--color-success);
+}
+
+/* Información del Usuario en Sidebar */
+.sidebar-user {
+    padding-bottom: var(--space-lg);
+    margin-bottom: var(--space-lg);
+    border-bottom: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.sidebar-user-info {
+    margin-top: var(--space-sm);
+}
+
+#sidebarUserName {
+    font-weight: 600;
+    font-size: var(--font-size-md);
+}
+
+#sidebarUserCareer {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+}
+
+.profile-avatar {
+    width: 50px;
+    height: 50px;
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-lg);
+    margin: 0 auto;
+}
+
+
+/* Navegación del Sidebar */
+.sidebar-nav {
+    flex-grow: 1; /* Para que la navegación ocupe el espacio */
+}
+
+.sidebar-nav .nav-item {
+    display: flex;
+    align-items: center;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--border-radius-base);
+    color: var(--text-primary);
+    margin-bottom: var(--space-sm);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-nav .nav-item:hover {
+    background-color: var(--bg-secondary);
+}
+
+.sidebar-nav .nav-item.active {
+    background-color: var(--itsx-blue-light);
+    color: white;
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+}
+
+.sidebar-nav .nav-item.active .fas {
+    color: white; /* Iconos blancos en el activo */
+}
+
+.sidebar-nav .nav-item .fas {
+    font-size: var(--font-size-lg);
+    width: 30px;
+    text-align: center;
+    color: var(--color-primary); /* Iconos azules por defecto */
+    transition: color 0.2s ease;
+}
+
+.sidebar-nav .nav-item span {
+    margin-left: var(--space-sm);
+}
+
+/* Botón de Logout */
+.sidebar .btn-danger {
+    margin-top: auto; /* Empuja el botón al final */
+}
+
+
+/* 3. CONTENIDO PRINCIPAL */
+.main-content {
+    flex-grow: 1;
+    padding: var(--space-lg);
+    padding-top: calc(70px + var(--space-lg)); /* Espacio para el header sticky */
+    transition: margin-left 0.3s ease;
+}
+
+.main-content.expanded {
+    /* Usado cuando el sidebar colapsa */
+}
+
+
+/* 4. TOP HEADER */
+.top-header {
+    background-color: var(--bg-card);
+    padding: var(--space-md) var(--space-lg);
+    box-shadow: var(--shadow-sm);
+    position: fixed; /* Fixed para que siempre esté arriba */
+    top: 0;
+    left: 260px; /* Inicia después de la sidebar */
+    right: 0;
+    height: 70px;
+    z-index: 150;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: left 0.3s ease;
+}
+
+/* Ajuste del header cuando el sidebar colapsa */
+.sidebar.collapsed ~ .top-header {
+    left: 70px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.nav-toggle {
+    background: none;
+    border: none;
+    font-size: var(--font-size-xl);
+    color: var(--color-primary);
+    cursor: pointer;
+}
+
+.logo-mini {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.logo-mini .fas {
+    color: var(--color-success);
+}
+
+.header-center h1 {
+    font-size: var(--font-size-lg);
+    margin: 0;
+    color: var(--text-primary);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: var(--font-size-lg);
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: var(--space-xs);
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.icon-btn:hover {
+    background-color: var(--bg-secondary);
+}
+
+/* User Dropdown Menu */
+.user-menu {
+    position: relative;
+}
+
+.user-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: var(--bg-card);
+    border-radius: var(--border-radius-base);
+    box-shadow: var(--shadow-md);
+    width: 250px;
+    margin-top: var(--space-sm);
+    display: none;
+    z-index: 300;
+}
+
+.user-menu:hover .user-dropdown {
+    display: block;
+}
+
+.dropdown-header {
+    padding: var(--space-md);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-md);
+}
+
+.user-info {
+    line-height: 1.2;
+}
+
+#userNameDisplay {
+    font-weight: 600;
+    font-size: var(--font-size-md);
+}
+
+#userEmail {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+}
+
+.dropdown-item {
+    padding: var(--space-md);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: var(--font-size-sm);
+    color: var(--text-primary);
+    transition: background-color 0.2s;
+}
+
+.dropdown-item:hover {
+    background-color: var(--bg-secondary);
+}
+
+
+/* 5. ESTRUCTURA DE SECCIONES DE CONTENIDO */
+.content-section {
+    animation: fadeIn 0.4s ease;
+    padding-bottom: var(--space-xl);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-lg);
+    padding-bottom: var(--space-md);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.section-header h2 {
+    margin: 0;
+    font-size: var(--font-size-xl);
+    color: var(--color-primary);
+}
+
+.section-header .fas {
+    margin-right: var(--space-sm);
+}
+
+
+/* 6. ESTILOS DE WIDGETS Y HÁBITOS (HOME) */
+/* Contenedor de estadísticas */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--space-lg);
+    margin-bottom: var(--space-xl);
+}
+
+.stats-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-lg);
+    border-left: 4px solid var(--color-primary);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.stats-card-icon {
+    font-size: 36px;
+    color: var(--color-primary);
+}
+
+.stats-card-info h3 {
+    margin-bottom: var(--space-xs);
+    font-size: var(--font-size-md);
+    color: var(--text-secondary);
+}
+
+.stats-card-info p {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Lista de Hábitos (Preview y Principal) */
+#habitsPreview, 
+#habitsContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--space-md);
+}
+
+.habito-item {
+    display: flex;
+    align-items: center;
+    background-color: var(--bg-card);
+    padding: var(--space-md);
+    border-radius: var(--border-radius-base);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s;
+}
+
+.habito-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.habito-checkbox {
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--color-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-right: var(--space-md);
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.habito-checkbox .fas {
+    color: white;
+    font-size: var(--font-size-sm);
+    display: none;
+}
+
+.habito-checkbox.checked {
+    background-color: var(--color-success);
+    border-color: var(--color-success);
+}
+
+.habito-checkbox.checked .fas {
+    display: block;
+}
+
+.habito-info {
+    flex-grow: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.habito-nombre {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.habito-hora {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+}
+
+.habito-categoria {
+    font-size: var(--font-size-xs);
+    background-color: var(--itsx-yellow-light);
+    color: #b38f00;
+    padding: var(--space-xs);
+    border-radius: 4px;
+    margin-left: var(--space-sm);
+    flex-shrink: 0;
+}
+
+
+/* 7. BOTÓN FLOTANTE (FAB) */
+.fab {
+    position: fixed;
+    bottom: var(--space-xl);
+    right: var(--space-xl);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 86, 164, 0.4);
+    border: none;
+    font-size: var(--font-size-xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    z-index: 500;
+}
+
+.fab:hover {
+    background-color: var(--color-secondary);
+    transform: scale(1.05);
+}
+
+.fab:active {
+    transform: scale(0.95);
+}
+
+
+/* 8. Placeholder Content */
+.placeholder-content {
+    text-align: center;
+    padding: var(--space-xl);
+    border: 2px dashed var(--border-color);
+    border-radius: var(--border-radius-base);
+    color: var(--text-secondary);
+}
+
+.placeholder-content .fas {
+    margin-bottom: var(--space-md);
+    color: var(--text-muted);
+}
+
+/* 9. Confeti para Hábitos (definido en script.js) */
+.habito-item {
+    position: relative;
+    overflow: hidden;
+}
+
+.confeti {
+    position: absolute;
+    top: 0;
+    width: 10px;
+    height: 10px;
+    opacity: 0;
+    animation: confetti-fall 1s ease-out forwards;
+    pointer-events: none;
+    border-radius: 50%;
+    transform: translateY(0);
+}
+
+@keyframes confetti-fall {
+    0% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(150px) rotate(720deg);
+    }
+}

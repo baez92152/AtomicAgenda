@@ -1,0 +1,172 @@
+/* =============================================
+   RESPONSIVE DESIGN - MY ATOMIC AGENDA
+   Adaptación a móviles y tablets
+============================================ */
+
+/* 1. DISPOSITIVOS MÓVILES (Menos de 768px) */
+@media (max-width: 767px) {
+    /* AJUSTES DE ESPACIADO Y TIPOGRAFÍA PARA MÓVILES */
+    :root {
+        --space-xl: 24px;
+        --space-lg: 20px;
+        --space-md: 16px;
+        --space-sm: 12px;
+        --space-xs: 8px;
+        
+        --font-size-xxl: 28px;
+        --font-size-xl: 24px;
+        --font-size-lg: 18px;
+        --font-size-md: 16px;
+        --font-size-sm: 14px;
+        --font-size-xs: 12px;
+    }
+
+    /* AUTENTICACIÓN (index.html) */
+    .auth-container {
+        padding: var(--space-md);
+    }
+    
+    .auth-card {
+        margin: 0;
+        border-radius: 0; /* Ocupar todo el ancho en móvil */
+        height: 100vh;
+        max-width: 100%;
+        box-shadow: none;
+    }
+    
+    .logo-header, #loginContainer, #registerForm {
+        padding: var(--space-lg);
+    }
+    
+    /* DASHBOARD (dashboard.html) */
+    .dashboard {
+        display: block; /* Desactivamos el flex principal */
+    }
+
+    /* BARRA LATERAL (SIDEBAR) - Se vuelve un menú lateral que se desliza */
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 280px;
+        height: 100vh;
+        z-index: 300;
+        /* Inicialmente fuera de la pantalla */
+        transform: translateX(-280px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .sidebar.visible {
+        transform: translateX(0);
+    }
+
+    .sidebar.collapsed {
+        /* Ignorar el estado de colapsado en móvil */
+        width: 280px;
+        min-width: 280px;
+    }
+    
+    .sidebar .logo-mini span,
+    .sidebar .sidebar-user-info,
+    .sidebar .sidebar-nav .nav-item span {
+        display: inline; /* Aseguramos que se muestren en móvil */
+    }
+
+    /* ENCABEZADO SUPERIOR (TOP-HEADER) */
+    .top-header {
+        position: sticky; /* Sticky en lugar de fixed en la parte superior */
+        left: 0;
+        width: 100%;
+        padding: var(--space-md) var(--space-sm);
+        height: auto;
+    }
+
+    /* Ajuste para que el header no se mueva con el sidebar */
+    .sidebar ~ .top-header {
+        left: 0; 
+    }
+    
+    .header-center {
+        flex-grow: 1;
+        text-align: center;
+        /* Ocultamos el nombre grande en el centro para ahorrar espacio */
+        display: none; 
+    }
+    
+    .logo-mini {
+        display: none; /* Ocultamos el logo mini en el header si está el menú */
+    }
+
+    /* CONTENIDO PRINCIPAL */
+    .main-content {
+        padding: var(--space-lg) var(--space-md);
+        padding-top: calc(70px + var(--space-lg)); /* Ajuste de padding para el header sticky */
+    }
+
+    /* WIDGETS Y GRID */
+    .stats-grid {
+        grid-template-columns: 1fr; /* Una sola columna en móvil */
+    }
+
+    /* HÁBITOS */
+    #habitsPreview, #habitsContainer {
+        grid-template-columns: 1fr;
+    }
+
+    /* BOTÓN FLOTANTE (FAB) */
+    .fab {
+        bottom: var(--space-lg);
+        right: var(--space-lg);
+    }
+}
+
+
+/* 2. TABLETS (Entre 768px y 1024px) */
+@media (min-width: 768px) and (max-width: 1024px) {
+    /* Ajustes para forzar el colapso de la Sidebar en tablets */
+    .sidebar {
+        width: 70px;
+        min-width: 70px;
+    }
+
+    .top-header {
+        left: 70px;
+    }
+
+    .sidebar .logo-mini span,
+    .sidebar .sidebar-user-info,
+    .sidebar .sidebar-nav .nav-item span {
+        display: none;
+    }
+    
+    .sidebar .sidebar-nav .nav-item {
+        justify-content: center;
+    }
+    
+    .sidebar .sidebar-logo {
+        justify-content: center;
+    }
+    
+    .sidebar-logo span {
+        display: none;
+    }
+
+    .main-content {
+        /* No es necesario cambiar, ya que el dashboard.css maneja el movimiento */
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr); /* Dos columnas en tablets */
+    }
+}
+
+/* 3. ALTA DENSIDAD DE PIXELES (Para pantallas Retina) */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    /* Ajustes finos de borde si es necesario */
+    .card,
+    .btn,
+    .form-control {
+        /* Algunos navegadores pueden necesitar bordes más finos en alta densidad */
+        /* border-width: 0.5px; */ 
+    }
+}

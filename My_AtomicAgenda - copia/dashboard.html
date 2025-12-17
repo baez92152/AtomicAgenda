@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - My Atomic Agenda ITSX</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div id="appContainer">
+
+        <aside id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-atom"></i>
+                    <span>Atomic ITSX</span>
+                </div>
+            </div>
+            
+            <div class="user-profile">
+                <input type="file" id="avatar-input" accept="image/*" style="display: none;">
+                <div class="profile-avatar" onclick="document.getElementById('avatar-input').click()">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="profile-info">
+                    <span id="sidebarUserName">Cargando...</span>
+                    <small id="sidebarUserCareer">Cargando...</small>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" data-target="dashboard-home">
+                        <a href="#"><i class="fas fa-th-large"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item" data-target="section-habits">
+                        <a href="#"><i class="fas fa-check-double"></i> Mis Hábitos</a>
+                    </li>
+                    <li class="nav-item" data-target="section-gym">
+                        <a href="#"><i class="fas fa-dumbbell"></i> Fitness & Gym</a>
+                    </li>
+                    <li class="nav-item" data-target="section-books">
+                        <a href="#"><i class="fas fa-book-open"></i> Libros & Aprendizaje</a>
+                    </li>
+                    <li class="nav-item" data-target="section-alimentacion">
+                        <a href="#"><i class="fas fa-carrot"></i> Alimentación</a>
+                    </li>
+                    <li class="nav-item" data-target="section-goals">
+                        <a href="#"><i class="fas fa-bullseye"></i> Metas Anuales</a>
+                    </li>
+                    <li class="nav-item" data-target="section-settings">
+                        <a href="#"><i class="fas fa-cog"></i> Configuración</a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <button id="logoutBtn" class="btn-logout">
+                <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+            </button>
+        </aside>
+
+        <main id="mainContent">
+            
+            <header class="top-header">
+                <button id="navToggleBtn" class="btn-toggle-sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="title-area">
+                    <h1 id="user-welcome-name">¡Buen día!</h1>
+                    <p class="current-date-text">Hoy es <span id="current-date">Cargando fecha...</span></p>
+                </div>
+                
+                <div class="user-actions">
+                    <i class="fas fa-bell action-icon" onclick="mostrarAlerta('Notificaciones - Próximamente', 'info')"></i>
+                    <div class="user-menu-dropdown" onclick="cambiarSeccion('section-settings')">
+                        <div class="user-avatar profile-avatar"><i class="fas fa-user-circle"></i></div>
+                        <div class="dropdown-content">
+                            <h4 id="userNameDisplay">Usuario Demo</h4>
+                            <p id="userEmail">correo@itsx.edu.mx</p>
+                            <a href="#" onclick="cambiarSeccion('section-settings')"><i class="fas fa-user-cog"></i> Ver Perfil</a>
+                            <a href="#" onclick="cerrarSesion()"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <section id="dashboard-home" class="content-section">
+                <div class="grid-container">
+                    
+                    <div class="widget large-widget habits-stats-widget">
+                        <h3><i class="fas fa-chart-line"></i> Progreso Diario</h3>
+                        <div class="stats-info">
+                            <span class="stats-number" id="stats-habits-count">0/0</span>
+                            <span class="stats-label">Hábitos Completados Hoy</span>
+                        </div>
+                        <p class="motivation-text">¡Cada pequeña acción cuenta para tu éxito a largo plazo!</p>
+                        <button class="btn btn-primary" id="addHabitBtn"><i class="fas fa-plus"></i> Nuevo Hábito</button>
+                    </div>
+
+                    <div class="widget small-widget today-habits-widget">
+                        <h3><i class="fas fa-list-check"></i> Tus Hábitos de Hoy</h3>
+                        <div id="habitsPreview" class="habits-list">
+                            <p class="placeholder-text">Cargando hábitos...</p>
+                        </div>
+                        <a href="#" class="see-all-link" data-target="section-habits" onclick="cambiarSeccion('section-habits')">Ver Todos los Hábitos <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    
+                    <div class="widget large-widget notes-widget">
+                        <h3><i class="fas fa-pencil-alt"></i> Notas Rápidas</h3>
+                        <textarea id="notas-diarias" placeholder="Escribe tus ideas, reflexiones o pendientes aquí... (Se guarda automáticamente)"></textarea>
+                    </div>
+
+                    <div class="widget small-widget">
+                        <h3><i class="fas fa-calendar-alt"></i> Progreso General</h3>
+                        <div id="progress-calendar-placeholder">
+                            <p class="placeholder-text">Aquí se mostrará el calendario y tu racha atómica.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-habits" class="content-section" style="display: none;">
+                <h2><i class="fas fa-check-double"></i> Misión de Hábitos Diarios</h2>
+                <div class="widget">
+                    <button class="btn btn-secondary mb-3" id="btn-new-habit" onclick="mostrarModal('habit')"><i class="fas fa-plus"></i> Añadir Nuevo Hábito</button>
+                    
+                    <div class="data-table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Hábito Atómico</th>
+                                    <th>Hora</th>
+                                    <th>Días Activos</th>
+                                    <th>Racha 🔥</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="habitsContainer">
+                                <tr><td colspan="5" class="placeholder-text">Cargando lista completa de hábitos...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="section-gym" class="content-section" style="display: none;">
+                <h2><i class="fas fa-dumbbell"></i> Registro de Rutinas y Fitness</h2>
+                <div class="widget">
+                    <button class="btn btn-primary mb-3" onclick="mostrarModal('gym')"><i class="fas fa-plus"></i> Nueva Rutina/Ejercicio</button>
+                    
+                    <div class="data-table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Día</th>
+                                    <th>Rutina</th>
+                                    <th>Duración (min)</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="gymContainer">
+                                <tr><td colspan="5" class="placeholder-text">Aún no tienes rutinas registradas.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-books" class="content-section" style="display: none;">
+                <h2><i class="fas fa-book-open"></i> Libros & Tareas ITSX</h2>
+                <div class="widget">
+                    <button class="btn btn-primary mb-3" onclick="mostrarModal('book')"><i class="fas fa-plus"></i> Añadir Libro/PDF</button>
+                    
+                    <div class="data-table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Título / Tema</th>
+                                    <th>Páginas Totales</th>
+                                    <th>Progreso</th>
+                                    <th>Meta Diaria</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="booksContainer">
+                                <tr><td colspan="5" class="placeholder-text">Añade tus lecturas y tareas de desarrollo.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="section-alimentacion" class="content-section" style="display: none;">
+                <h2><i class="fas fa-carrot"></i> Plan de Alimentación Diario</h2>
+                <div class="widget">
+                    <div class="stats-info" style="margin-bottom: 20px;">
+                        <span class="stats-number" id="calorias-count">0/2000</span>
+                        <span class="stats-label">Calorías Estimadas Consumidas</span>
+                    </div>
+                    <button class="btn btn-secondary mb-3" onclick="mostrarModal('food')"><i class="fas fa-plus"></i> Agregar Comida/Horario</button>
+                    
+                    <div class="data-table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Horario</th>
+                                    <th>Platillo / Sugerencia</th>
+                                    <th>Calorías (Est.)</th>
+                                    <th>Completado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="foodContainer">
+                                <tr><td colspan="5" class="placeholder-text">Registra tus comidas y mantente balanceado.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-goals" class="content-section" style="display: none;">
+                <h2><i class="fas fa-bullseye"></i> Metas Anuales (OKRs)</h2>
+                <div class="grid-container" style="grid-template-columns: 2fr 1fr;">
+                    
+                    <div class="widget">
+                        <button class="btn btn-primary mb-3" id="btn-new-goal" onclick="mostrarModal('goal')"><i class="fas fa-plus"></i> Añadir Nueva Meta</button>
+                        <div class="data-table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Meta</th>
+                                        <th>Progreso (%)</th>
+                                        <th>Fecha Límite</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="goalsContainer">
+                                    <tr><td colspan="4" class="placeholder-text">Cargando tus Metas Anuales...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="widget">
+                        <h3><i class="fas fa-calendar-day"></i> Fechas Clave</h3>
+                        <div id="mini-calendar" class="mini-calendar">
+                            <h4>Diciembre 2025</h4>
+                            <div class="calendar-grid">
+                                <span>D</span><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span>
+                                </div>
+                            <p class="placeholder-text" style="margin-top: 10px;">Haz clic en un día para agregar un recordatorio.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-settings" class="content-section" style="display: none;">
+                <h2><i class="fas fa-user-cog"></i> Configuración de Perfil</h2>
+                <div class="widget" style="max-width: 600px;">
+                    <h3>Datos Personales y Carrera</h3>
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <input type="file" id="avatar-input-settings" accept="image/*" style="display: none;">
+                        <div class="profile-avatar large-avatar" id="settings-avatar-display" onclick="document.getElementById('avatar-input-settings').click()" style="margin: 0 auto; width: 100px; height: 100px;">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <p style="margin-top: 10px; font-size: 0.9rem; color: var(--primary-color);">Click para cambiar foto</p>
+                    </div>
+                    
+                    <form id="profile-settings-form">
+                        <div class="input-grupo">
+                            <label for="settings-name">Nombre Completo</label>
+                            <input type="text" id="settings-name" required>
+                        </div>
+                        <div class="input-grupo">
+                            <label for="settings-email">Correo Institucional (No Editable)</label>
+                            <input type="email" id="settings-email" disabled>
+                        </div>
+                        <div class="input-grupo">
+                            <label for="settings-career">Carrera</label>
+                            <input type="text" id="settings-career" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Guardar Cambios</button>
+                        <a href="#" class="switch-link" style="float: right;">Cambiar Contraseña</a>
+                    </form>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

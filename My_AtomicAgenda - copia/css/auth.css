@@ -1,0 +1,236 @@
+/* =============================================
+   ESTILOS DE AUTENTICACIÓN - LOGIN & REGISTER
+   Diseño moderno similar a apps populares
+============================================ */
+
+/* 1. CONTENEDOR PRINCIPAL */
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Fondo con degradado sutil de los colores ITSX */
+    background: linear-gradient(135deg, var(--itsx-blue-light), var(--itsx-green-light));
+    padding: var(--space-md);
+}
+
+/* 2. TARJETA DE AUTENTICACIÓN */
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    background-color: var(--bg-card);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    animation: fadeIn 0.6s ease;
+}
+
+/* 3. ENCABEZADO Y LOGO */
+.logo-header {
+    padding: var(--space-lg) var(--space-xl);
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo-circle {
+    width: 60px;
+    height: 60px;
+    /* Degradado del logo */
+    background: linear-gradient(45deg, var(--itsx-blue), var(--itsx-green)); 
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 28px;
+    margin: 0 auto var(--space-sm);
+    box-shadow: var(--shadow-sm);
+}
+
+.logo-header h1 {
+    font-size: var(--font-size-xl);
+    color: var(--color-primary);
+    margin-bottom: var(--space-xs);
+}
+
+.subtitle {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+}
+
+/* 4. CUERPO DEL FORMULARIO */
+#loginContainer, 
+#registerForm {
+    padding: var(--space-xl);
+    /* El formulario de registro inicialmente oculto se manejará con script.js */
+}
+
+#registerForm {
+    display: none; 
+}
+
+#loginContainer h2,
+#registerForm h2 {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--space-lg);
+    text-align: center;
+    color: var(--text-primary);
+}
+
+.auth-form .form-group label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.auth-form .form-group .fas {
+    color: var(--color-primary);
+}
+
+
+/* 5. SWITCH ENTRE LOGIN/REGISTRO */
+.auth-switch {
+    text-align: center;
+    margin-top: var(--space-lg);
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+}
+
+.switch-link {
+    font-weight: 600;
+    color: var(--color-primary);
+    transition: color 0.2s ease;
+}
+
+.switch-link:hover {
+    color: var(--color-secondary);
+    text-decoration: underline;
+}
+
+/* 6. PIE DE PÁGINA DE AUTENTICACIÓN */
+.auth-footer {
+    border-top: 1px solid var(--border-color);
+    padding: var(--space-md) var(--space-xl);
+    text-align: center;
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+.auth-footer .fas {
+    margin-right: var(--space-xs);
+}
+
+/* 7. ALERTAS Y MENSAJES */
+.alerta {
+    padding: var(--space-md);
+    border-radius: var(--border-radius-base);
+    margin-bottom: var(--space-md);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: var(--font-size-sm);
+    animation: slideInUp 0.3s ease;
+}
+
+.alerta-icono {
+    margin-right: var(--space-md);
+    font-size: var(--font-size-lg);
+}
+
+.alerta-mensaje {
+    flex-grow: 1;
+}
+
+.alerta-cerrar {
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: var(--font-size-lg);
+    cursor: pointer;
+    margin-left: var(--space-md);
+}
+
+/* Tipos de Alerta */
+.alerta-success {
+    background-color: var(--itsx-green-light);
+    color: var(--color-success);
+    border: 1px solid var(--color-success);
+}
+
+.alerta-error {
+    background-color: #ffebee; /* Rojo muy claro */
+    color: var(--color-danger);
+    border: 1px solid var(--color-danger);
+}
+
+.alerta-info {
+    background-color: #e3f2fd; /* Azul muy claro */
+    color: var(--color-info);
+    border: 1px solid var(--color-info);
+}
+
+/* 8. CONTENEDOR DE MENSAJES EN AUTH (Aparece sobre el formulario) */
+#authMessageContainer {
+    padding: 0 var(--space-xl);
+    /* Para que la alerta se muestre dentro de la tarjeta */
+}
+
+/* 9. LINEA DIVISORA (Si decides usar login social más adelante) */
+.divider {
+    display: flex;
+    align-items: center;
+    margin: var(--space-lg) 0;
+    color: var(--text-muted);
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background-color: var(--border-color);
+}
+
+.divider span {
+    padding: 0 var(--space-md);
+    font-size: var(--font-size-sm);
+}
+
+/* 10. ESTILOS DE CARGA (Usado en script.js) */
+.carga-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.carga-contenido {
+    background-color: var(--bg-card);
+    padding: var(--space-xl);
+    border-radius: var(--border-radius-base);
+    text-align: center;
+    box-shadow: var(--shadow-md);
+}
+
+.carga-spinner {
+    border: 4px solid rgba(0, 0, 0, 0.1);
+    border-top: 4px solid var(--color-primary);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto var(--space-sm);
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
